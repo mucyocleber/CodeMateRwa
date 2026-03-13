@@ -1,0 +1,39 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Push Notification Test</title>
+</head>
+<body>
+    <h1>Push Notification Test</h1>
+    <button onclick="requestPermission()">Enable Notifications</button>
+    <button onclick="sendTestNotification()">Send Test Notification</button>
+    
+    <script>
+    function requestPermission() {
+        if ('Notification' in window) {
+            Notification.requestPermission().then(function(permission) {
+                if (permission === 'granted') {
+                    alert('Notifications enabled!');
+                } else {
+                    alert('Notifications denied');
+                }
+            });
+        }
+    }
+    
+    function sendTestNotification() {
+        if ('Notification' in window && Notification.permission === 'granted') {
+            new Notification('Admin Login Alert', {
+                body: 'Super Admin just logged in from 127.0.0.1',
+                icon: '/admin/logo/logo.png',
+                badge: '/admin/logo/logo.png',
+                vibrate: [200, 100, 200],
+                requireInteraction: true
+            });
+        } else {
+            alert('Please enable notifications first');
+        }
+    }
+    </script>
+</body>
+</html>

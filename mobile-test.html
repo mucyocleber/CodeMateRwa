@@ -1,0 +1,196 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Mobile Menu Test</title>
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        body { font-family: Arial, sans-serif; padding-bottom: 80px; }
+        
+        .mobile-bottom-nav {
+            position: fixed;
+            bottom: 0;
+            left: 0;
+            right: 0;
+            background: white;
+            border-top: 1px solid #ddd;
+            display: flex;
+            justify-content: space-around;
+            padding: 10px 0;
+            z-index: 1000;
+        }
+        
+        .nav-item {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 4px;
+            padding: 8px 12px;
+            color: #666;
+            text-decoration: none;
+            border: none;
+            background: none;
+            cursor: pointer;
+            font-size: 12px;
+        }
+        
+        .nav-item i { font-size: 18px; }
+        
+        .mobile-popup {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            z-index: 99999;
+            opacity: 0;
+            visibility: hidden;
+            pointer-events: none;
+            transition: all 0.3s ease;
+        }
+        
+        .mobile-popup.active {
+            opacity: 1;
+            visibility: visible;
+            pointer-events: auto;
+        }
+        
+        .popup-overlay {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0, 0, 0, 0.5);
+        }
+        
+        .popup-content {
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            right: 0;
+            background: white;
+            border-radius: 20px 20px 0 0;
+            padding: 20px;
+            transform: translateY(100%);
+            transition: transform 0.3s ease;
+        }
+        
+        .mobile-popup.active .popup-content {
+            transform: translateY(0);
+        }
+        
+        .popup-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 20px;
+            padding-bottom: 15px;
+            border-bottom: 1px solid #eee;
+        }
+        
+        .popup-close {
+            background: none;
+            border: none;
+            font-size: 24px;
+            cursor: pointer;
+        }
+        
+        .popup-item {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            padding: 16px;
+            color: #333;
+            text-decoration: none;
+            border-radius: 12px;
+            font-size: 16px;
+            margin-bottom: 8px;
+            background: none;
+            border: none;
+            cursor: pointer;
+            width: 100%;
+            text-align: left;
+        }
+        
+        .popup-item:hover {
+            background: #f5f5f5;
+        }
+        
+        .content {
+            padding: 20px;
+            text-align: center;
+        }
+    </style>
+</head>
+<body>
+    <div class="content">
+        <h1>Mobile Menu Test</h1>
+        <p>Click the "More" button in the bottom navigation to test the popup.</p>
+        <button onclick="testClick()">Test Direct Click</button>
+    </div>
+    
+    <nav class="mobile-bottom-nav">
+        <a href="#" class="nav-item">
+            <i class="fas fa-home"></i>
+            <span>Home</span>
+        </a>
+        <a href="#" class="nav-item">
+            <i class="fas fa-briefcase"></i>
+            <span>Services</span>
+        </a>
+        <button class="nav-item" id="mobileMenuTrigger">
+            <i class="fas fa-bars"></i>
+            <span>More</span>
+        </button>
+    </nav>
+    
+    <div class="mobile-popup" id="mobilePopup">
+        <div class="popup-overlay"></div>
+        <div class="popup-content">
+            <div class="popup-header">
+                <h3>Menu</h3>
+                <button class="popup-close" id="closePopup">&times;</button>
+            </div>
+            <button class="popup-item">
+                <i class="fas fa-info-circle"></i>
+                <span>About</span>
+            </button>
+            <button class="popup-item">
+                <i class="fas fa-envelope"></i>
+                <span>Contact</span>
+            </button>
+        </div>
+    </div>
+
+    <script>
+        document.addEventListener('DOMContentLoaded', function() {
+            const trigger = document.getElementById('mobileMenuTrigger');
+            const popup = document.getElementById('mobilePopup');
+            const closeBtn = document.getElementById('closePopup');
+            const overlay = document.querySelector('.popup-overlay');
+            
+            trigger.addEventListener('click', function(e) {
+                e.preventDefault();
+                console.log('Trigger clicked!');
+                popup.classList.add('active');
+            });
+            
+            closeBtn.addEventListener('click', function() {
+                popup.classList.remove('active');
+            });
+            
+            overlay.addEventListener('click', function() {
+                popup.classList.remove('active');
+            });
+        });
+        
+        function testClick() {
+            const popup = document.getElementById('mobilePopup');
+            popup.classList.toggle('active');
+        }
+    </script>
+</body>
+</html>

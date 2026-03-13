@@ -1,0 +1,254 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Header Test - CodeMateRwa</title>
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
+    <link href="assets/css/header.css" rel="stylesheet">
+    <style>
+        body { margin: 0; padding-top: 80px; padding-bottom: 80px; }
+        .test-content { padding: 20px; min-height: 100vh; }
+        .test-section { margin: 20px 0; padding: 20px; background: #f5f5f5; border-radius: 8px; }
+        /* Force show mobile nav for testing */
+        .mobile-bottom-nav { display: flex !important; }
+        .desktop-nav { display: none !important; }
+        .desktop-actions { display: none !important; }
+    </style>
+</head>
+<body>
+    <!-- Header -->
+    <header class="header" id="header">
+        <div class="header-container">
+            <!-- Brand -->
+            <div class="brand">
+                <a href="index.php" class="brand-link">
+                    <img src="assets/images/logo.svg" alt="CodeMateRwa" class="brand-logo">
+                    <span class="brand-name">CodeMateRwa</span>
+                </a>
+            </div>
+            
+            <!-- Desktop Navigation -->
+            <nav class="desktop-nav">
+                <a href="#" class="nav-link active">Home</a>
+                <a href="#" class="nav-link">About</a>
+                <a href="#" class="nav-link">Services</a>
+                <a href="#" class="nav-link">Projects</a>
+                <a href="#" class="nav-link">Community</a>
+                <a href="#" class="nav-link">Contact</a>
+            </nav>
+            
+            <!-- Desktop Actions -->
+            <div class="desktop-actions">
+                <button class="theme-btn" id="themeToggle">
+                    <i class="fas fa-moon"></i>
+                </button>
+                <button class="login-btn" id="loginBtn" onclick="openLoginModal()">Login</button>
+                <button class="signup-btn" id="signupBtn" onclick="openSignupModal()">Sign Up</button>
+            </div>
+        </div>
+    </header>
+    
+    <!-- Mobile Bottom Navigation -->
+    <nav class="mobile-bottom-nav">
+        <a href="#" class="nav-item active">
+            <i class="fas fa-home"></i>
+            <span>Home</span>
+        </a>
+        <a href="#" class="nav-item">
+            <i class="fas fa-briefcase"></i>
+            <span>Services</span>
+        </a>
+        <a href="#" class="nav-item">
+            <i class="fas fa-code"></i>
+            <span>Projects</span>
+        </a>
+        <a href="#" class="nav-item">
+            <i class="fas fa-users"></i>
+            <span>Community</span>
+        </a>
+        <button class="nav-item" id="mobileMenuTrigger">
+            <i class="fas fa-bars"></i>
+            <span>More</span>
+        </button>
+    </nav>
+    
+    <!-- Mobile Menu Popup -->
+    <div class="mobile-popup" id="mobilePopup">
+        <div class="popup-overlay"></div>
+        <div class="popup-content">
+            <div class="popup-header">
+                <h3>Menu</h3>
+                <button class="popup-close" id="closePopup">&times;</button>
+            </div>
+            <div class="popup-menu">
+                <a href="#" class="popup-item">
+                    <i class="fas fa-info-circle"></i>
+                    <span>About</span>
+                </a>
+                <a href="#" class="popup-item">
+                    <i class="fas fa-envelope"></i>
+                    <span>Contact</span>
+                </a>
+                <button class="popup-item" id="mobileThemeToggle">
+                    <i class="fas fa-moon"></i>
+                    <span>Dark Mode</span>
+                </button>
+                <button class="popup-item" id="mobileLoginBtn">
+                    <i class="fas fa-sign-in-alt"></i>
+                    <span>Login</span>
+                </button>
+                <button class="popup-item" id="mobileSignupBtn">
+                    <i class="fas fa-user-plus"></i>
+                    <span>Sign Up</span>
+                </button>
+            </div>
+        </div>
+    </div>
+    
+    <!-- Login Modal -->
+    <div class="auth-modal" id="loginModal">
+        <div class="modal-overlay"></div>
+        <div class="modal-content">
+            <button class="modal-close" id="loginClose">&times;</button>
+            <div class="modal-header">
+                <img src="assets/images/logo.svg" alt="CodeMateRwa" class="modal-logo">
+                <h2>Welcome Back</h2>
+                <p>Sign in to your CodeMateRwa account</p>
+            </div>
+            
+            <form class="auth-form" id="loginForm">
+                <div class="form-group">
+                    <label for="loginEmail">Email</label>
+                    <input type="email" id="loginEmail" name="email" required>
+                </div>
+                
+                <div class="form-group">
+                    <label for="loginPassword">Password</label>
+                    <input type="password" id="loginPassword" name="password" required>
+                </div>
+                
+                <button type="submit" class="submit-btn">Sign In</button>
+                
+                <div class="auth-switch">
+                    Don't have an account? <a href="#" id="switchToSignup">Sign up</a>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <!-- Signup Modal -->
+    <div class="auth-modal" id="signupModal">
+        <div class="modal-overlay"></div>
+        <div class="modal-content">
+            <button class="modal-close" id="signupClose">&times;</button>
+            <div class="modal-header">
+                <img src="assets/images/logo.svg" alt="CodeMateRwa" class="modal-logo">
+                <h2>Join CodeMateRwa</h2>
+                <p>Create your account and start building</p>
+            </div>
+            
+            <form class="auth-form" id="signupForm">
+                <div class="form-group">
+                    <label for="signupName">Full Name</label>
+                    <input type="text" id="signupName" name="full_name" required>
+                </div>
+                
+                <div class="form-group">
+                    <label for="signupEmail">Email</label>
+                    <input type="email" id="signupEmail" name="email" required>
+                </div>
+                
+                <div class="form-group">
+                    <label for="signupUsername">Username</label>
+                    <input type="text" id="signupUsername" name="username" required>
+                </div>
+                
+                <div class="form-group">
+                    <label for="signupPassword">Password</label>
+                    <input type="password" id="signupPassword" name="password" required minlength="8">
+                </div>
+                
+                <button type="submit" class="submit-btn">Create Account</button>
+                
+                <div class="auth-switch">
+                    Already have an account? <a href="#" id="switchToLogin">Sign in</a>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <div class="test-content">
+        <div class="test-section">
+            <h2>Header & Mobile Navigation Test</h2>
+            <p>This page tests the header theme toggle and mobile navigation functionality.</p>
+            
+            <h3>Test Instructions:</h3>
+            <ol>
+                <li><strong>Desktop Theme Toggle:</strong> Click the moon/sun icon in the header to toggle dark mode</li>
+                <li><strong>Mobile Navigation:</strong> On mobile, click the "More" button (three bars) in the bottom navigation</li>
+                <li><strong>Mobile Theme Toggle:</strong> In the mobile popup, click "Dark Mode" to toggle theme</li>
+                <li><strong>Login/Signup:</strong> Test the login and signup modals from both desktop and mobile</li>
+            </ol>
+            
+            <h3>Expected Behavior:</h3>
+            <ul>
+                <li>Theme should toggle between light and dark modes</li>
+                <li>Mobile popup should open when clicking "More" button</li>
+                <li>Popup should close when clicking overlay or close button</li>
+                <li>Login/signup modals should open and close properly</li>
+            </ul>
+        </div>
+        
+        <div class="test-section">
+            <h3>Current Theme Status:</h3>
+            <p id="themeStatus">Light Mode</p>
+            <button onclick="testThemeToggle()">Test Theme Toggle</button>
+        </div>
+    </div>
+
+    <script src="assets/js/theme.js"></script>
+
+        // Direct mobile menu handler
+        document.addEventListener('DOMContentLoaded', function() {
+            const trigger = document.getElementById('mobileMenuTrigger');
+            const popup = document.getElementById('mobilePopup');
+            
+            if (trigger && popup) {
+                trigger.addEventListener('click', function(e) {
+                    e.preventDefault();
+                    console.log('Mobile menu clicked!');
+                    popup.classList.add('active');
+                });
+            }
+        });
+        
+        function testThemeToggle() {
+            const body = document.body;
+            const status = document.getElementById('themeStatus');
+            
+            if (body.classList.contains('dark-theme')) {
+                status.textContent = 'Dark Mode Active';
+                status.style.color = '#60a5fa';
+            } else {
+                status.textContent = 'Light Mode Active';
+                status.style.color = '#2563eb';
+            }
+        }
+        
+        // Update status on theme change
+        const observer = new MutationObserver(function(mutations) {
+            mutations.forEach(function(mutation) {
+                if (mutation.attributeName === 'class') {
+                    testThemeToggle();
+                }
+            });
+        });
+        
+        observer.observe(document.body, {
+            attributes: true,
+            attributeFilter: ['class']
+        });
+    </script>
+</body>
+</html>

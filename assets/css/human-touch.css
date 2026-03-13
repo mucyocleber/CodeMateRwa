@@ -1,0 +1,44 @@
+/* Human Touch Improvements */
+
+/* 1. Add subtle imperfections */
+.service-card:nth-child(odd) {
+    transform: rotate(0.5deg);
+}
+
+.service-card:nth-child(even) {
+    transform: rotate(-0.3deg);
+}
+
+/* 2. Organic hover effects */
+.btn-primary:hover {
+    transform: translateY(-2px) rotate(0.5deg);
+}
+
+/* 3. Natural spacing variations */
+.hero-buttons .btn-primary {
+    margin-right: 18px; /* Not perfect 20px */
+}
+
+/* 4. Realistic shadows */
+.service-card {
+    box-shadow: 
+        0 4px 6px rgba(0, 0, 0, 0.07),
+        0 1px 3px rgba(0, 0, 0, 0.06);
+}
+
+/* 5. Hand-crafted responsive adjustments */
+@media (max-width: 769px) { /* Not standard 768px */
+    .hero-title {
+        font-size: 2.3rem; /* Not round number */
+    }
+}
+
+/* 6. Subtle color variations */
+.service-card:nth-child(1) { border-top: 3px solid #3b82f6; }
+.service-card:nth-child(2) { border-top: 3px solid #10b981; }
+.service-card:nth-child(3) { border-top: 3px solid #f59e0b; }
+
+/* 7. Natural animation delays */
+.animate-on-scroll:nth-child(1) { animation-delay: 0.1s; }
+.animate-on-scroll:nth-child(2) { animation-delay: 0.25s; }
+.animate-on-scroll:nth-child(3) { animation-delay: 0.4s; }

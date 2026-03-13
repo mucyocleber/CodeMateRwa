@@ -1,0 +1,313 @@
+/* Critical Style Fixes */
+
+/* Global Box Sizing Fix */
+*, *::before, *::after {
+    box-sizing: border-box !important;
+}
+
+/* Header and Hero Section Fixes */
+.futuristic-header {
+    position: fixed !important;
+    top: 0 !important;
+    left: 0 !important;
+    right: 0 !important;
+    z-index: 1000 !important;
+    height: 72px !important;
+}
+
+body {
+    padding-top: 72px !important;
+}
+
+.hero-banner {
+    margin-top: 0 !important;
+    padding-top: 0 !important;
+    min-height: 70vh !important;
+    position: relative !important;
+    display: flex !important;
+    align-items: center !important;
+}
+
+.hero-content {
+    position: relative !important;
+    z-index: 3 !important;
+    width: 100% !important;
+    padding: 40px 0 !important;
+}
+
+.event-meta {
+    background: rgba(255, 255, 255, 0.95) !important;
+    backdrop-filter: blur(20px) !important;
+    border-radius: 20px !important;
+    padding: 32px !important;
+    margin-bottom: 40px !important;
+    box-shadow: 0 8px 32px rgba(0, 0, 0, 0.1) !important;
+}
+
+body.dark .event-meta {
+    background: rgba(30, 41, 59, 0.95) !important;
+    border: 1px solid rgba(255, 255, 255, 0.1) !important;
+    box-shadow: 0 8px 32px rgba(0, 0, 0, 0.3) !important;
+}
+
+@media (max-width: 768px) {
+    .futuristic-header {
+        height: 60px !important;
+    }
+    
+    body {
+        padding-top: 60px !important;
+    }
+    
+    .hero-banner {
+        min-height: 60vh !important;
+    }
+    
+    .hero-content {
+        padding: 20px 0 !important;
+    }
+    
+    .event-meta {
+        padding: 24px !important;
+        margin-bottom: 32px !important;
+    }
+}
+
+/* Container Overflow Prevention */
+.container {
+    max-width: 1400px !important;
+    margin: 0 auto !important;
+    padding: 0 24px !important;
+    overflow-x: hidden !important;
+    box-sizing: border-box !important;
+}
+
+/* Mobile Container Fix */
+@media (max-width: 768px) {
+    .container {
+        padding: 0 16px !important;
+        margin: 0 auto !important;
+    }
+}
+
+/* Theme Consistency Fix */
+body.dark,
+body.dark-theme {
+    background: #0f172a !important;
+    color: #f1f5f9 !important;
+}
+
+/* Modal Z-Index Fix */
+.auth-modal,
+.share-modal,
+.mobile-popup {
+    z-index: 99999 !important;
+}
+
+/* Gallery Grid Mobile Fix */
+@media (max-width: 768px) {
+    .gallery-grid {
+        grid-template-columns: repeat(2, 1fr) !important;
+        gap: 6px !important;
+        width: 100% !important;
+        box-sizing: border-box !important;
+    }
+    
+    .gallery-item {
+        min-width: 0 !important;
+        width: 100% !important;
+        box-sizing: border-box !important;
+    }
+}
+
+/* Article Grid Mobile Fix */
+@media (max-width: 768px) {
+    .articles-grid {
+        grid-template-columns: 1fr !important;
+        gap: 16px !important;
+        width: 100% !important;
+        padding: 0 !important;
+        margin: 0 !important;
+    }
+    
+    .article-card {
+        width: 100% !important;
+        margin: 0 !important;
+        box-sizing: border-box !important;
+    }
+}
+
+/* Share Modal Centering Fix */
+.share-modal {
+    position: fixed !important;
+    top: 0 !important;
+    left: 0 !important;
+    width: 100vw !important;
+    height: 100vh !important;
+    display: flex !important;
+    align-items: center !important;
+    justify-content: center !important;
+    z-index: 99999 !important;
+}
+
+.share-modal .modal-content {
+    position: relative !important;
+    margin: auto !important;
+    transform: none !important;
+}
+
+/* Mobile Navigation Fix */
+@media (max-width: 768px) {
+    body {
+        padding-bottom: 100px !important;
+    }
+    
+    .mobile-nav {
+        display: block !important;
+        position: fixed !important;
+        bottom: 0 !important;
+        left: 0 !important;
+        right: 0 !important;
+        z-index: 1000 !important;
+    }
+}
+
+/* Sidebar Widget Mobile Fix */
+@media (max-width: 1024px) {
+    .content-sidebar {
+        position: static !important;
+        display: grid !important;
+        grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)) !important;
+        gap: 24px !important;
+    }
+}
+
+/* Button Hover Fix */
+.btn-primary,
+.btn-secondary,
+.share-btn,
+.modern-btn {
+    transition: all 0.3s ease !important;
+}
+
+/* Text Overflow Fix */
+.article-title,
+.card-title,
+.trend-content h4 {
+    word-wrap: break-word !important;
+    overflow-wrap: break-word !important;
+    hyphens: auto !important;
+}
+
+/* Image Responsiveness Fix */
+img {
+    max-width: 100% !important;
+    height: auto !important;
+}
+
+/* Flex Container Fix */
+.hero-content,
+.newsletter-content,
+.footer-content {
+    width: 100% !important;
+    box-sizing: border-box !important;
+}
+
+/* Grid Container Fix */
+.related-grid,
+.articles-grid,
+.gallery-grid {
+    width: 100% !important;
+    box-sizing: border-box !important;
+}
+
+/* Scroll Prevention During Modal */
+body.modal-open {
+    overflow: hidden !important;
+}
+
+/* Dark Theme Input Fix */
+body.dark input,
+body.dark textarea,
+body.dark select {
+    background: #374151 !important;
+    border-color: #4b5563 !important;
+    color: #f9fafb !important;
+}
+
+body.dark input::placeholder,
+body.dark textarea::placeholder {
+    color: #9ca3af !important;
+}
+
+/* Loading State Fix */
+.loading {
+    pointer-events: none !important;
+    opacity: 0.6 !important;
+}
+
+/* Focus Outline Fix */
+button:focus,
+input:focus,
+textarea:focus,
+select:focus {
+    outline: 2px solid #3b82f6 !important;
+    outline-offset: 2px !important;
+}
+
+/* Accessibility Fix */
+@media (prefers-reduced-motion: reduce) {
+    * {
+        animation-duration: 0.01ms !important;
+        animation-iteration-count: 1 !important;
+        transition-duration: 0.01ms !important;
+    }
+}
+
+/* Print Styles */
+@media print {
+    .mobile-nav,
+    .futuristic-header,
+    .share-modal,
+    .auth-modal {
+        display: none !important;
+    }
+    
+    body {
+        padding: 0 !important;
+        background: white !important;
+        color: black !important;
+    }
+}
+
+/* High Contrast Mode */
+@media (prefers-contrast: high) {
+    .btn-primary {
+        background: #000 !important;
+        color: #fff !important;
+        border: 2px solid #fff !important;
+    }
+    
+    .btn-secondary {
+        background: #fff !important;
+        color: #000 !important;
+        border: 2px solid #000 !important;
+    }
+}
+
+/* RTL Support */
+[dir="rtl"] .nav-item,
+[dir="rtl"] .dropdown-item {
+    text-align: right !important;
+}
+
+/* Safe Area Insets for Mobile */
+@supports (padding: max(0px)) {
+    .mobile-nav {
+        padding-bottom: max(20px, env(safe-area-inset-bottom)) !important;
+    }
+    
+    .futuristic-header {
+        padding-top: max(0px, env(safe-area-inset-top)) !important;
+    }
+}

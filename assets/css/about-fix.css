@@ -1,0 +1,67 @@
+/* About Section Fix - Override conflicting styles */
+.about-section {
+    padding: 100px 0 !important;
+    position: relative !important;
+    overflow: hidden !important;
+}
+
+.about-enterprise {
+    max-width: 1200px !important;
+    margin: 0 auto !important;
+    padding: 0 20px !important;
+}
+
+/* Reset any conflicting grid styles */
+.mission-vision-grid,
+.values-grid,
+.services-grid,
+.reasons-grid {
+    display: grid !important;
+}
+
+/* Ensure proper spacing */
+.mission-vision-grid {
+    margin: 60px 0 !important;
+}
+
+.values-section,
+.services-overview,
+.why-choose-us {
+    margin: 60px 0 !important;
+}
+
+/* Fix any text color issues */
+.values-title,
+.overview-title,
+.section-subtitle,
+.stats-header h3 {
+    color: #1a202c !important;
+}
+
+body.dark .values-title,
+body.dark .overview-title,
+body.dark .section-subtitle,
+body.dark .stats-header h3 {
+    color: #f1f5f9 !important;
+}
+
+/* Mobile fixes */
+@media (max-width: 768px) {
+    .about-section {
+        padding: 60px 0 !important;
+    }
+    
+    .about-enterprise {
+        padding: 0 15px !important;
+    }
+}
+
+@media (max-width: 480px) {
+    .about-section {
+        padding: 40px 0 !important;
+    }
+    
+    .about-enterprise {
+        padding: 0 10px !important;
+    }
+}
